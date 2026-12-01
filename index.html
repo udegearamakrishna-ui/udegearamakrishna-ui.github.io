@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Rama Krishna Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        color-scheme: dark;
+        --g1:#0a0a0a;
+        --g2:#0a0a0a;
+        --g3:#111111;
+        --ink:#ffffff;
+        --muted:#b8b8b8;
+        --card:#161616;
+        --card-ink:#ffffff;
+        --card-muted:#b8b8b8;
+        --line:rgba(255,255,255,.16);
+        --pill-a:#ffffff;
+        --pill-b:#e6e6e6;
+        --pill-ink:#0a0a0a;
+        --panel:#1f1f1f;
+        --panel-ink:#e6e6e6;
+        --btn-bg:#ffffff;
+        --btn-ink:#0a0a0a;
+        --shadow:0 22px 48px rgba(0,0,0,.65);
+        --shadow-sm:0 12px 28px rgba(0,0,0,.55);
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0;
+        background:linear-gradient(155deg, var(--g1) 0%, var(--g2) 48%, var(--g3) 100%);
+        background-attachment:fixed;
+        color:var(--ink);
+        font-family:"Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size:16px;
+        line-height:1.6;
+        -webkit-font-smoothing:antialiased;
+      }
+      a{ color:var(--ink); }
+      .wrap{ max-width:1060px; margin:0 auto; padding:0 20px; }
+
+      /* Header */
+      .header-in{
+        display:flex; align-items:center; justify-content:space-between;
+        gap:10px 16px; flex-wrap:wrap;
+        padding-top:8px; padding-bottom:8px;
+      }
+      .brand{ font-weight:700; font-size:18px; text-decoration:none; padding:10px 0; letter-spacing:.2px; }
+      nav{ display:flex; gap:2px; flex-wrap:wrap; }
+      nav a{
+        text-decoration:none; color:var(--muted); font-weight:500;
+        padding:10px 10px; min-height:44px; display:inline-flex; align-items:center;
+        font-size:14.5px;
+      }
+      nav a:hover{ color:var(--ink); text-decoration:underline; }
+
+      /* Hero */
+      .hero{ text-align:center; padding:14px 0 20px; }
+      .portrait{
+        width:min(184px, 48vw, 26vh);
+        aspect-ratio:1/1;
+        height:auto;
+        object-fit:cover;
+        object-position:center 18%;
+        border-radius:50%;
+        border:3px solid rgba(255,255,255,.85);
+        outline:1px solid rgba(255,255,255,.18);
+        outline-offset:5px;
+        background:#1c1c1c;
+        box-shadow:var(--shadow);
+        display:block;
+        margin:6px auto 0;
+      }
+      .hero h1{ font-size:clamp(32px, 6vw, 44px); line-height:1.12; margin:16px 0 8px; font-weight:800; letter-spacing:-.5px; }
+      .tagline{ font-size:clamp(17px, 3.2vw, 23px); line-height:1.42; max-width:720px; margin:0 auto 16px; font-weight:400; }
+      .tagline strong{ font-weight:700; }
+      .role-pill{
+        display:inline-block;
+        background:linear-gradient(180deg, var(--pill-a), var(--pill-b));
+        color:var(--pill-ink);
+        font-weight:600; font-size:clamp(15px, 2.8vw, 20px);
+        padding:12px 28px; border-radius:999px;
+        box-shadow:var(--shadow-sm), inset 0 2px 0 rgba(255,255,255,.55);
+        margin-bottom:14px;
+      }
+      .facts{ color:var(--muted); font-size:14.5px; margin:0 auto 16px; max-width:640px; }
+      .cta{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+      .btn{
+        display:inline-flex; align-items:center; min-height:48px;
+        padding:11px 26px; border-radius:999px; text-decoration:none;
+        font-weight:600; font-size:15px;
+      }
+      .btn-solid{ background:var(--btn-bg); color:var(--btn-ink); box-shadow:var(--shadow-sm); border:1px solid #ffffff; }
+      .btn-ghost{ background:#0a0a0a; color:#ffffff; box-shadow:var(--shadow-sm); border:1px solid rgba(255,255,255,.35); }
+
+      /* Sections */
+      section{ padding:52px 0 8px; }
+      .sec-head{ text-align:center; margin-bottom:14px; }
+      .pill-head{
+        display:inline-block;
+        background:linear-gradient(180deg, var(--pill-a), var(--pill-b));
+        color:var(--pill-ink);
+        font-size:clamp(25px, 5.4vw, 42px); font-weight:800; letter-spacing:.5px;
+        text-transform:uppercase; line-height:1.15;
+        padding:20px 46px; border-radius:999px;
+        box-shadow:var(--shadow), inset 0 2px 0 rgba(255,255,255,.55);
+        margin:0;
+      }
+      .sub{ color:var(--muted); text-align:center; margin:16px auto 32px; max-width:620px; font-size:15.5px; }
+
+      .grid{
+        display:grid; gap:26px;
+        grid-template-columns:repeat(auto-fill, minmax(270px, 1fr));
+      }
+      .card{
+        background:var(--card); color:var(--card-ink);
+        border:1px solid var(--line);
+        border-radius:18px; overflow:hidden;
+        display:flex; flex-direction:column;
+        box-shadow:var(--shadow);
+      }
+      .cover{ position:relative; display:block; }
+      a.cover{ cursor:pointer; }
+      a.cover:focus-visible{
+        outline:3px solid var(--ink); outline-offset:-3px;
+      }
+      .cover img{ display:block; width:100%; height:100%; object-fit:cover; }
+      .cover-video{ background:#000; }
+      .cover-video video{ display:block; width:100%; height:100%; object-fit:contain; background:#000; }
+      .cover-video iframe{ display:block; width:100%; height:100%; border:0; background:#000; }
+      .cover-yt{ aspect-ratio:16/9; }
+      button.cover{
+        border:0; padding:0; margin:0; width:100%;
+        font:inherit; background:#000; cursor:pointer;
+        -webkit-appearance:none; appearance:none;
+      }
+      button.cover:focus-visible{ outline:3px solid var(--ink); outline-offset:-3px; }
+      .yt-facade img{ display:block; width:100%; height:100%; object-fit:cover; }
+      .cover-portrait{ aspect-ratio:4/5; }
+      .cover-reel{ aspect-ratio:9/16; }
+      .cover-wide{ aspect-ratio:3/2; }
+      .play-badge{
+        position:absolute; left:50%; top:50%;
+        transform:translate(-50%, -50%);
+        width:68px; height:68px; border-radius:50%;
+        background:rgba(0,0,0,.68);
+        border:1px solid rgba(255,255,255,.35);
+        box-shadow:0 10px 26px rgba(0,0,0,.5);
+        display:flex; align-items:center; justify-content:center;
+        transition:transform .18s ease, background .18s ease;
+        pointer-events:none;
+      }
+      .cover:hover .play-badge, .cover:focus-visible .play-badge{
+        transform:translate(-50%, -50%) scale(1.1);
+        background:rgba(0,0,0,.88);
+      }
+      .play-cover{
+        background:var(--panel); color:var(--panel-ink);
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+      }
+      .play-cover .ring{
+        width:74px; height:74px; border-radius:50%;
+        border:2px solid currentColor;
+        display:flex; align-items:center; justify-content:center;
+      }
+      .play-cover .tlabel{ font-size:12.5px; letter-spacing:2px; text-transform:uppercase; font-weight:600; }
+      .card-body{ padding:18px 20px 20px; display:flex; flex-direction:column; gap:7px; flex:1; }
+      .card-body h3{ margin:0; font-size:17.5px; line-height:1.35; font-weight:700; }
+      .card-body p{ margin:0; color:var(--card-muted); font-size:14.5px; flex:1; }
+      .card-link{
+        margin-top:10px; font-weight:600; font-size:14.5px; text-decoration:none;
+        display:inline-flex; align-items:center; min-height:36px; color:var(--card-ink);
+      }
+      .card-link:hover{ text-decoration:underline; }
+      .watch-chip{
+        position:absolute; left:50%; bottom:12px;
+        transform:translateX(-50%);
+        background:rgba(0,0,0,.85); color:#ffffff; border:1px solid rgba(255,255,255,.25);
+        font-size:12.5px; font-weight:600; letter-spacing:.3px;
+        padding:7px 15px; border-radius:999px;
+        white-space:nowrap; pointer-events:none;
+        box-shadow:0 8px 20px rgba(0,0,0,.3);
+      }
+
+      /* Lists */
+      .panel{
+        background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow);
+        padding:6px 24px; color:var(--card-ink);
+      }
+      .row{
+        display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+        padding:18px 2px; border-bottom:1px solid var(--line); align-items:baseline;
+      }
+      .row:last-child{ border-bottom:none; }
+      .row .r-main{ max-width:640px; }
+      .row h3{ margin:0 0 2px; font-size:16.5px; font-weight:600; }
+      .row p{ margin:0; color:var(--card-muted); font-size:14.5px; }
+      .row .r-side{ color:var(--card-muted); font-size:14.5px; white-space:nowrap; }
+      .row a.r-side{ color:var(--card-ink); font-weight:600; text-decoration:none; min-height:36px; display:inline-flex; align-items:center; }
+      .row a.r-side:hover{ text-decoration:underline; }
+
+      .about-text{ text-align:center; color:var(--muted); max-width:680px; margin:16px auto 30px; font-size:15.5px; }
+      .tools-title{ text-align:center; font-size:17px; font-weight:700; margin:34px 0 14px; }
+      .tools{ display:flex; flex-wrap:wrap; gap:9px; justify-content:center; }
+      .tool{
+        border-radius:999px; padding:8px 16px;
+        font-size:14px; font-weight:500;
+        background:var(--card); color:var(--card-ink);
+        border:1px solid var(--line);
+        box-shadow:var(--shadow-sm);
+      }
+
+      footer{
+        padding:56px 0 42px; margin-top:56px;
+        color:var(--muted); font-size:14px;
+      }
+      footer .foot-in{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+      footer a{ color:var(--muted); padding:6px 0; display:inline-block; min-height:32px; }
+
+      @media (prefers-reduced-motion: reduce){
+        .play-badge{ transition:none; }
+        .cover:hover .play-badge, .cover:focus-visible .play-badge{ transform:translate(-50%, -50%); }
+      }
+      @media (max-width:560px){
+        .header-in{ padding-top:2px; padding-bottom:2px; }
+        nav a{ padding:8px 7px; min-height:40px; font-size:13.5px; }
+        .hero{ padding:10px 0 16px; }
+        .portrait{ width:min(152px, 44vw, 24vh); }
+        .hero h1{ margin:14px 0 6px; }
+        section{ padding:40px 0 4px; }
+        .pill-head{ padding:16px 30px; }
+        .panel{ padding:4px 18px; }
+        .row .r-side{ white-space:normal; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header>
+      <div class="wrap header-in">
+        <a class="brand" href="#top">Rama Krishna</a>
+        <nav>
+          <a href="#video-edits">Video Edits</a>
+          <a href="#ai-creatives">AI Creatives</a>
+          <a href="#animation">2D Animation</a>
+          <a href="#graphics">Graphics Design</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap" id="top">
+
+      <div class="hero">
+        <img class="portrait" src="assets/rama-krishna-profile.png" alt="Portrait photo of Rama Krishna" width="389" height="389" />
+        <h1>Rama Krishna</h1>
+        <p class="tagline">I create <strong>scroll-stopping</strong> videos and designs that <strong>grab attention</strong> and hold viewers till the end. Fast, reliable and detail-focused, I deliver polished, on-brand content that <strong>makes your brand stand out</strong>.</p>
+        <div class="role-pill">Video Editing | Motion Graphics | AI Video</div>
+        <p class="facts">4+ years of experience &middot; Senior Video Editor at Miyo Global &middot; Hyderabad, India &middot; Telugu &amp; English content</p>
+        <div class="cta">
+          <a class="btn btn-solid" href="#video-edits">See my work</a>
+          <a class="btn btn-ghost" href="https://www.behance.net/ramakrishna114" target="_blank" rel="noopener">Behance profile</a>
+        </div>
+      </div>
+
+      <section id="video-edits">
+        <div class="sec-head"><h2 class="pill-head">Video Edits</h2></div>
+        <p class="sub">Long-form and short-form edits for channels, brands and companies. The VAIVAMM social media reels, the investing and trading reels and all three freelance episodes for a Telugu explainer channel below play right here on this page &mdash; just press play.</p>
+        <div class="grid" style="margin-bottom:26px">
+
+          <article class="card">
+            <div class="cover cover-wide cover-video">
+              <video controls preload="metadata" poster="assets/vaivamm-1-salary-reel-poster.jpg" playsinline aria-label="VAIVAMM salary reel video, raw footage edited into a refined final output">
+                <source src="assets/vaivamm-1-salary-reel.mp4" type="video/mp4" />
+                Your browser cannot play this video. <a href="https://www.behance.net/gallery/252812695/VAIVAMM-SOCIAL-MEDIA" target="_blank" rel="noopener">Watch it on Behance &#8599;</a>
+              </video>
+            </div>
+            <div class="card-body">
+              <h3>VAIVAMM &mdash; Salary Reel (Raw to Refined)</h3>
+              <p>Raw talking-head footage turned into a polished finance reel &mdash; background replacement, bold titles and stock-market visuals, shown side by side with the source.</p>
+              <a class="card-link" href="https://www.behance.net/gallery/252812695/VAIVAMM-SOCIAL-MEDIA" target="_blank" rel="noopener">Watch on Behance &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover cover-wide cover-video">
+              <video controls preload="metadata" poster="assets/vaivamm-2-5000-story-poster.jpg" playsinline aria-label="VAIVAMM 5000 dollar story reel video, green screen footage edited into a story reel">
+                <source src="assets/vaivamm-2-5000-story.mp4" type="video/mp4" />
+                Your browser cannot play this video. <a href="https://www.behance.net/gallery/252812695/VAIVAMM-SOCIAL-MEDIA" target="_blank" rel="noopener">Watch it on Behance &#8599;</a>
+              </video>
+            </div>
+            <div class="card-body">
+              <h3>VAIVAMM &mdash; The $5,000 Story Reel</h3>
+              <p>Green-screen footage edited into a story-driven money reel &mdash; scene builds, animated graphics and a strong hook in the first seconds.</p>
+              <a class="card-link" href="https://www.behance.net/gallery/252812695/VAIVAMM-SOCIAL-MEDIA" target="_blank" rel="noopener">Watch on Behance &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover cover-wide cover-video">
+              <video controls preload="metadata" poster="assets/vaivamm-3-trade-reel-poster.jpg" playsinline aria-label="VAIVAMM trading reel video, talking head footage refined with new backgrounds and graphics">
+                <source src="assets/vaivamm-3-trade-reel.mp4" type="video/mp4" />
+                Your browser cannot play this video. <a href="https://www.behance.net/gallery/252812695/VAIVAMM-SOCIAL-MEDIA" target="_blank" rel="noopener">Watch it on Behance &#8599;</a>
+              </video>
+            </div>
+            <div class="card-body">
+              <h3>VAIVAMM &mdash; Trading Reel</h3>
+              <p>Talking-head clips refined with clean new backgrounds, captions and money-motion graphics &mdash; green screen in, finished social media reel out.</p>
+              <a class="card-link" href="https://www.behance.net/gallery/252812695/VAIVAMM-SOCIAL-MEDIA" target="_blank" rel="noopener">Watch on Behance &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover cover-reel cover-video">
+              <video controls preload="metadata" poster="assets/quick-money-poster.jpg" playsinline aria-label="Why Most Indians Want Quick Money investing reel video, a motion-graphics explainer with the BSE building and market graphics">
+                <source src="assets/quick-money-reel.mp4" type="video/mp4" />
+                Your browser cannot play this video. <a href="https://www.instagram.com/reel/DU8hbHRoC2z/" target="_blank" rel="noopener">Watch it on Instagram &#8599;</a>
+              </video>
+            </div>
+            <div class="card-body">
+              <h3>Why Most Indians Want Quick Money &mdash; Investing Reel</h3>
+              <p>Motion-graphics explainer on Indian investing behaviour and the quick-money trap.</p>
+              <a class="card-link" href="https://www.instagram.com/reel/DU8hbHRoC2z/" target="_blank" rel="noopener">Watch on Instagram &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover cover-reel cover-video">
+              <video controls preload="metadata" poster="assets/rakesh-jhunjhunwala-poster.jpg" playsinline aria-label="Rakesh Jhunjhunwala investing story reel video, a talking-head finance explainer with chart graphics and captions">
+                <source src="assets/rakesh-jhunjhunwala-reel.mp4" type="video/mp4" />
+                Your browser cannot play this video. <a href="https://www.instagram.com/reel/DYPzYbAznoO/" target="_blank" rel="noopener">Watch it on Instagram &#8599;</a>
+              </video>
+            </div>
+            <div class="card-body">
+              <h3>Rakesh Jhunjhunwala &mdash; Investing Story Reel</h3>
+              <p>Talking-head finance explainer reel with chart graphics and captions.</p>
+              <a class="card-link" href="https://www.instagram.com/reel/DYPzYbAznoO/" target="_blank" rel="noopener">Watch on Instagram &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover cover-reel cover-video">
+              <video controls preload="metadata" poster="assets/breakout-traders-poster.jpg" playsinline aria-label="Breakout Traders Lose Here trading reel video, an animated candlestick chart explaining breakout traps at resistance">
+                <source src="assets/breakout-traders-reel.mp4" type="video/mp4" />
+                Your browser cannot play this video. <a href="https://www.instagram.com/reel/DU_LQdDjQD4/" target="_blank" rel="noopener">Watch it on Instagram &#8599;</a>
+              </video>
+            </div>
+            <div class="card-body">
+              <h3>Breakout Traders Lose Here &mdash; Trading Reel</h3>
+              <p>Animated candlestick explainer on breakout traps at resistance.</p>
+              <a class="card-link" href="https://www.instagram.com/reel/DU_LQdDjQD4/" target="_blank" rel="noopener">Watch on Instagram &#8599;</a>
+            </div>
+          </article>
+
+        </div>
+        <div class="grid">
+
+          <article class="card">
+            <button type="button" class="cover cover-yt yt-facade" data-ytid="Iwz1WJzr8Vk" data-title="Telugu Explainer Channel Ep 02 — Telangana Drought vs Global Summit, edited by Rama Krishna" aria-label="Play Telugu Explainer Channel Ep 02 — Telangana Drought vs Global Summit">
+              <img src="assets/manoj-ep02-thumb.jpg" alt="Telugu explainer channel Ep 02 thumbnail — a farmer in a drought-hit Telangana field on one side, the Telangana Global Summit 2026 on the other" width="1280" height="720" loading="lazy" />
+              <span class="play-badge" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff"><path d="M8.5 5.4v13.2L19 12z"/></svg></span>
+            </button>
+            <div class="card-body">
+              <h3>Telugu Explainer Channel &mdash; Ep 02: Telangana Drought vs Global Summit</h3>
+              <p>Freelance edit for a Telugu explainer channel &mdash; a long-form talking-head explainer I edit for the client, with tight pacing, clean captions and supporting graphics throughout.</p>
+              <a class="card-link" href="https://www.youtube.com/watch?v=Iwz1WJzr8Vk" target="_blank" rel="noopener">Watch on YouTube &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <button type="button" class="cover cover-yt yt-facade" data-ytid="Rkq4L1aExsw" data-title="Telugu Explainer Channel Ep 01 — Nagarjuna Sagar Tunnel, edited by Rama Krishna" aria-label="Play Telugu Explainer Channel Ep 01 — Nagarjuna Sagar Tunnel">
+              <img src="assets/manoj-ep01-thumb.jpg" alt="Telugu explainer channel Ep 01 thumbnail — the Nagarjuna Sagar dam with the presenter pointing at a crack in the water" width="1280" height="720" loading="lazy" />
+              <span class="play-badge" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff"><path d="M8.5 5.4v13.2L19 12z"/></svg></span>
+            </button>
+            <div class="card-body">
+              <h3>Telugu Explainer Channel &mdash; Ep 01: Nagarjuna Sagar Tunnel</h3>
+              <p>Freelance edit for a Telugu explainer channel &mdash; a long-form talking-head explainer I edit for the client, with tight pacing, clean captions and supporting graphics throughout.</p>
+              <a class="card-link" href="https://www.youtube.com/watch?v=Rkq4L1aExsw" target="_blank" rel="noopener">Watch on YouTube &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <button type="button" class="cover cover-yt yt-facade" data-ytid="TT66EDUhejk" data-title="Telugu Explainer Channel — Gold Price Crash, edited by Rama Krishna" aria-label="Play Telugu Explainer Channel — Gold Price Crash">
+              <img src="assets/manoj-gold-thumb.jpg" alt="Telugu explainer channel Gold Price Crash thumbnail — gold bars and coins with a falling red arrow and the presenter looking shocked" width="1280" height="720" loading="lazy" />
+              <span class="play-badge" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff"><path d="M8.5 5.4v13.2L19 12z"/></svg></span>
+            </button>
+            <div class="card-body">
+              <h3>Telugu Explainer Channel &mdash; Gold Price Crash</h3>
+              <p>Freelance edit for a Telugu explainer channel &mdash; a long-form talking-head explainer I edit for the client, with tight pacing, clean captions and supporting graphics throughout.</p>
+              <a class="card-link" href="https://www.youtube.com/watch?v=TT66EDUhejk" target="_blank" rel="noopener">Watch on YouTube &#8599;</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="ai-creatives">
+        <div class="sec-head"><h2 class="pill-head">AI Video Creatives</h2></div>
+        <p class="sub">AI-generated video series and reels &mdash; one consistent character per series, directed scene by scene, with smooth voiceover and clean, text-free visuals. The Nafa Gold AI film, the Smart Penny Hub video and the three Prime Learning reels below play right here on this page &mdash; just press play.</p>
+        <div class="grid">
+
+          <article class="card">
+            <div class="cover cover-wide cover-video">
+              <video controls preload="metadata" poster="assets/nafa-gold-poster.jpg" playsinline aria-label="Nafa Gold AI-generated video, an animated story film about a couple and a gold savings plan">
+                <source src="assets/nafa-gold-ai-video.mp4" type="video/mp4" />
+                Your browser cannot play this video. <a href="https://www.behance.net/gallery/242910389/NAFA-GOLD-AI-GENRETED-VIDEO" target="_blank" rel="noopener">Watch it on Behance &#8599;</a>
+              </video>
+            </div>
+            <div class="card-body">
+              <h3>Nafa Gold &mdash; AI-Generated Film</h3>
+              <p>A full AI-generated story film made for Nafa Gold &mdash; an animated couple, a salary-surprise storyline and a gold savings plan that delivers 24-carat pure gold, with English voiceover and subtitles throughout.</p>
+              <a class="card-link" href="https://www.behance.net/gallery/242910389/NAFA-GOLD-AI-GENRETED-VIDEO" target="_blank" rel="noopener">Watch on Behance &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover cover-wide cover-video">
+              <video controls preload="metadata" poster="assets/prime-btech-poster.jpg" playsinline aria-label="Prime Learning Finished Your B.Tech ad video, a young graduate looking at his degree certificate">
+                <source src="assets/prime-btech.mp4" type="video/mp4" />
+                Your browser cannot play this video. <a href="https://www.behance.net/gallery/252804603/PRIME-LEARNING-SOCIAL-MEDIA" target="_blank" rel="noopener">Watch it on Behance &#8599;</a>
+              </video>
+            </div>
+            <div class="card-body">
+              <h3>Prime Learning &mdash; Finished Your B.Tech?</h3>
+              <p>AI-generated ad for Prime Learning &mdash; skills after B.Tech.</p>
+              <a class="card-link" href="https://www.behance.net/gallery/252804603/PRIME-LEARNING-SOCIAL-MEDIA" target="_blank" rel="noopener">Watch on Behance &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover cover-wide cover-video">
+              <video controls preload="metadata" poster="assets/smart-penny-hub-poster.jpg" playsinline aria-label="Smart Penny Hub Little Big Pockets AI video, a 3D cartoon girl playing with toy cars in a sunny room">
+                <source src="assets/smart-penny-hub.mp4" type="video/mp4" />
+                Your browser cannot play this video. <a href="https://www.behance.net/gallery/225415623/AI-Genrate-Video" target="_blank" rel="noopener">Watch it on Behance &#8599;</a>
+              </video>
+            </div>
+            <div class="card-body">
+              <h3>Smart Penny Hub &mdash; Little Big Pockets</h3>
+              <p>AI-generated 3D cartoon ad for a kids&rsquo; money-skills summer camp.</p>
+              <a class="card-link" href="https://www.behance.net/gallery/225415623/AI-Genrate-Video" target="_blank" rel="noopener">Watch on Behance &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover cover-reel cover-video">
+              <video controls preload="metadata" poster="assets/prime-chatgpt-reel-poster.jpg" playsinline aria-label="Prime Learning AI reel video, a young man at his laptop with ChatGPT open and the text You use ChatGPT every day">
+                <source src="assets/prime-chatgpt-reel.mp4" type="video/mp4" />
+                Your browser cannot play this video. <a href="https://www.instagram.com/reel/DfpSac6gadD/" target="_blank" rel="noopener">Watch it on Instagram &#8599;</a>
+              </video>
+            </div>
+            <div class="card-body">
+              <h3>Prime Learning &mdash; &ldquo;You Use ChatGPT Every Day&rdquo;</h3>
+              <p>A 43-second AI reel for Prime Learning, my AI learning company &mdash; &ldquo;You use ChatGPT every day. But are you building anything with it?&rdquo; One consistent character, bold on-screen text and English voiceover in the premium dark-and-gold look.</p>
+              <a class="card-link" href="https://www.instagram.com/reel/DfpSac6gadD/" target="_blank" rel="noopener">Watch on Instagram &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover cover-reel cover-video">
+              <video controls preload="metadata" poster="assets/prime-motivational-reel-poster.jpg" playsinline aria-label="Prime Learning motivational AI reel video, an office worker at his desk with the text 10 years of experience">
+                <source src="assets/prime-motivational-reel.mp4" type="video/mp4" />
+                Your browser cannot play this video. <a href="https://www.instagram.com/reel/DfXDxvDgk2a/" target="_blank" rel="noopener">Watch it on Instagram &#8599;</a>
+              </video>
+            </div>
+            <div class="card-body">
+              <h3>Prime Learning &mdash; &ldquo;10 Years of Experience&rdquo;</h3>
+              <p>A 26-second motivational career reel for Prime Learning &mdash; &ldquo;10 years of experience. Still doing the same work.&rdquo; An AI character stuck at his desk, building to the call to automate, solve and lead, with English voiceover.</p>
+              <a class="card-link" href="https://www.instagram.com/reel/DfXDxvDgk2a/" target="_blank" rel="noopener">Watch on Instagram &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover cover-reel cover-video">
+              <video controls preload="metadata" poster="assets/prime-dussehra-reel-poster.jpg" playsinline aria-label="Prime Learning Dussehra AI video, a goddess in an orange and gold saree seated in meditation with a golden halo">
+                <source src="assets/prime-dussehra-reel.mp4" type="video/mp4" />
+                Your browser cannot play this video. <a href="https://www.instagram.com/reel/Des7lZNNbEw/" target="_blank" rel="noopener">Watch it on Instagram &#8599;</a>
+              </video>
+            </div>
+            <div class="card-body">
+              <h3>Prime Learning &mdash; Dussehra AI Video</h3>
+              <p>A 36-second devotional AI video for Prime Learning &mdash; &ldquo;Burn your doubts and let knowledge be your victory.&rdquo; A goddess brought alive with light expressions and movement, in a rich orange-and-gold visual world.</p>
+              <a class="card-link" href="https://www.instagram.com/reel/Des7lZNNbEw/" target="_blank" rel="noopener">Watch on Instagram &#8599;</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="animation">
+        <div class="sec-head"><h2 class="pill-head">2D Animations</h2></div>
+        <p class="sub">Hand-built 2D animation and motion graphics in After Effects &mdash; explainers, characters and type that move with energy. All three videos play right here on this page &mdash; just press play.</p>
+        <div class="grid">
+
+          <article class="card">
+            <div class="cover cover-wide cover-video">
+              <video controls preload="metadata" poster="assets/prime-logo-original-poster.jpg" playsinline aria-label="Prime Learning logo animation video, a shield logo reveal on a cream background">
+                <source src="assets/prime-logo-original.mp4" type="video/mp4" />
+                Your browser cannot play this video. <a href="https://www.behance.net/gallery/252804603/PRIME-LEARNING-SOCIAL-MEDIA" target="_blank" rel="noopener">Watch it on Behance &#8599;</a>
+              </video>
+            </div>
+            <div class="card-body">
+              <h3>Prime Learning &mdash; Logo Animation</h3>
+              <p>Brand logo reveal animation for Prime Learning.</p>
+              <a class="card-link" href="https://www.behance.net/gallery/252804603/PRIME-LEARNING-SOCIAL-MEDIA" target="_blank" rel="noopener">Watch on Behance &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover cover-wide cover-video">
+              <video controls preload="metadata" poster="assets/anim-character.webp" playsinline aria-label="2D character animation video">
+                <source src="assets/2d-animation.mp4" type="video/mp4" />
+                Your browser cannot play this video. <a href="https://www.behance.net/gallery/231314607/2D-ANIMATION" target="_blank" rel="noopener">Watch it on Behance &#8599;</a>
+              </video>
+            </div>
+            <div class="card-body">
+              <h3>Character Animation</h3>
+              <p>Lively 2D character animation &mdash; expressions, squash-and-stretch and natural movement, so characters feel alive instead of like still pictures.</p>
+              <a class="card-link" href="https://www.behance.net/gallery/231314607/2D-ANIMATION" target="_blank" rel="noopener">Watch on Behance &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cover cover-wide cover-video">
+              <video controls preload="metadata" poster="assets/anim-kinetic.webp" playsinline aria-label="Kinetic typography and motion graphics video">
+                <source src="assets/motion-graphic-videos.mp4" type="video/mp4" />
+                Your browser cannot play this video. <a href="https://www.behance.net/gallery/227256653/MOTION-GRAPHIC-VIDEOS" target="_blank" rel="noopener">Watch it on Behance &#8599;</a>
+              </video>
+            </div>
+            <div class="card-body">
+              <h3>Kinetic Typography &amp; Motion Graphics</h3>
+              <p>Kinetic type, animated flow and arrows, 3D object rotation, title animations and high-energy motion graphics.</p>
+              <a class="card-link" href="https://www.behance.net/gallery/227256653/MOTION-GRAPHIC-VIDEOS" target="_blank" rel="noopener">Watch on Behance &#8599;</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="graphics">
+        <div class="sec-head"><h2 class="pill-head">Graphics Design</h2></div>
+        <p class="sub">Posters and design work that supports the videos &mdash; and stands on its own. These eight trading posters were designed for Prime DCX and WaveTrendZ and posted on their Instagram &mdash; tap any poster to see the original post.</p>
+        <div class="grid" style="margin-bottom:26px">
+
+          <article class="card">
+            <a class="cover cover-portrait" href="https://www.instagram.com/p/DcLqB-8Cr7q/" target="_blank" rel="noopener" aria-label="See the One Market. Three Major Pairs poster on Instagram">
+              <img src="assets/primedcx-major-pairs.jpg" alt="Prime DCX poster — Trade the World's Major FX Pairs, with 3D cubes for EUR/USD, GBP/USD and USD/JPY over a candlestick chart" width="1080" height="1350" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <h3>One Market. Three Major Pairs</h3>
+              <p>Prime DCX trading poster.</p>
+              <a class="card-link" href="https://www.instagram.com/p/DcLqB-8Cr7q/" target="_blank" rel="noopener">View on Instagram &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <a class="cover cover-portrait" href="https://www.instagram.com/p/DcQpjj2ihP4/" target="_blank" rel="noopener" aria-label="See the Oil is at a key decision point poster on Instagram">
+              <img src="assets/primedcx-oil-decision.jpg" alt="Prime DCX poster — Oil is at a key decision point" width="1080" height="1350" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <h3>Oil Is at a Key Decision Point</h3>
+              <p>Prime DCX trading poster.</p>
+              <a class="card-link" href="https://www.instagram.com/p/DcQpjj2ihP4/" target="_blank" rel="noopener">View on Instagram &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <a class="cover cover-portrait" href="https://www.instagram.com/p/DcxraEYCiVl/" target="_blank" rel="noopener" aria-label="See the Bitcoin Trading Starts Here poster on Instagram">
+              <img src="assets/primedcx-bitcoin.jpg" alt="Prime DCX poster — Bitcoin Trading Starts Here" width="1080" height="1350" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <h3>Bitcoin Trading Starts Here</h3>
+              <p>Prime DCX trading poster.</p>
+              <a class="card-link" href="https://www.instagram.com/p/DcxraEYCiVl/" target="_blank" rel="noopener">View on Instagram &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <a class="cover cover-portrait" href="https://www.instagram.com/p/Dc0uEOQGe1d/" target="_blank" rel="noopener" aria-label="See the Gold is at a decision point poster on Instagram">
+              <img src="assets/primedcx-gold-decision.jpg" alt="Prime DCX poster — Gold is at a decision point" width="1080" height="1350" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <h3>Gold Is at a Decision Point</h3>
+              <p>Prime DCX trading poster.</p>
+              <a class="card-link" href="https://www.instagram.com/p/Dc0uEOQGe1d/" target="_blank" rel="noopener">View on Instagram &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <a class="cover cover-portrait" href="https://www.instagram.com/p/DeMaKQoCuZm/" target="_blank" rel="noopener" aria-label="See the Pair of the day GBP/USD poster on Instagram">
+              <img src="assets/primedcx-gbpusd.jpg" alt="Prime DCX poster — Pair of the day: GBP/USD" width="1080" height="1350" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <h3>Pair of the Day: GBP/USD</h3>
+              <p>Prime DCX trading poster.</p>
+              <a class="card-link" href="https://www.instagram.com/p/DeMaKQoCuZm/" target="_blank" rel="noopener">View on Instagram &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <a class="cover cover-portrait" href="https://www.instagram.com/p/DLSGadah0V1/" target="_blank" rel="noopener" aria-label="See the Trader's Mindset poster on Instagram">
+              <img src="assets/wavetrendz-traders-mindset.jpg" alt="WaveTrendZ Advisory poster — Trader's Mindset: 90% Psychology, 10% Strategy" width="1080" height="1350" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <h3>Trader&rsquo;s Mindset: 90% Psychology, 10% Strategy</h3>
+              <p>WaveTrendZ Advisory trading poster.</p>
+              <a class="card-link" href="https://www.instagram.com/p/DLSGadah0V1/" target="_blank" rel="noopener">View on Instagram &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <a class="cover cover-portrait" href="https://www.instagram.com/p/DOJARBiilNQ/" target="_blank" rel="noopener" aria-label="See the In trading, patience is power poster on Instagram">
+              <img src="assets/wavetrendz-patience-is-power.jpg" alt="WaveTrendZ Advisory poster — In trading, patience is power" width="1080" height="1350" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <h3>In Trading, Patience Is Power</h3>
+              <p>WaveTrendZ Advisory trading poster.</p>
+              <a class="card-link" href="https://www.instagram.com/p/DOJARBiilNQ/" target="_blank" rel="noopener">View on Instagram &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <a class="cover cover-portrait" href="https://www.instagram.com/p/DP6UNBokhJi/" target="_blank" rel="noopener" aria-label="See the Fair Value Gaps poster on Instagram">
+              <img src="assets/wavetrendz-fair-value-gaps.jpg" alt="WaveTrendZ Advisory poster — Fair Value Gaps (FVGs)" width="1080" height="1350" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <h3>Fair Value Gaps (FVGs)</h3>
+              <p>WaveTrendZ Advisory trading poster.</p>
+              <a class="card-link" href="https://www.instagram.com/p/DP6UNBokhJi/" target="_blank" rel="noopener">View on Instagram &#8599;</a>
+            </div>
+          </article>
+
+        </div>
+        <div class="panel">
+          <div class="row">
+            <div class="r-main">
+              <h3>YouTube Thumbnails</h3>
+              <p>Punchy, well-highlighted text with thick outlines, made on real screenshots so they never look synthetic.</p>
+            </div>
+            <a class="r-side" href="https://www.behance.net/ramakrishna114" target="_blank" rel="noopener">Behance profile &#8599;</a>
+          </div>
+          <div class="row">
+            <div class="r-main">
+              <h3>Social Media Creatives</h3>
+              <p>Posts, reel covers and campaign creatives for YouTube, Instagram and Facebook pages.</p>
+            </div>
+            <a class="r-side" href="https://www.behance.net/ramakrishna114" target="_blank" rel="noopener">Behance profile &#8599;</a>
+          </div>
+          <div class="row">
+            <div class="r-main">
+              <h3>Logos &amp; Brand Design</h3>
+              <p>Flat, clean logo options and brand marks &mdash; including logo concepts for a Vizag seafood exporter.</p>
+            </div>
+            <a class="r-side" href="https://www.behance.net/ramakrishna114" target="_blank" rel="noopener">Behance profile &#8599;</a>
+          </div>
+          <div class="row">
+            <div class="r-main">
+              <h3>Photo Editing &amp; Retouching</h3>
+              <p>One-image edits, compositing and clean-ups in Photoshop for posts, listings and campaigns.</p>
+            </div>
+            <a class="r-side" href="https://www.behance.net/ramakrishna114" target="_blank" rel="noopener">Behance profile &#8599;</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="sec-head"><h2 class="pill-head">About</h2></div>
+        <p class="about-text">Senior Video Editor at Miyo Global, Hyderabad. Before that, Motion Graphics Designer &amp; Video Editor at Nafa Barter, working across EdTech, trading, soap branding and gold-reserve content. I also run Cine Racha, a Telugu entertainment YouTube channel.</p>
+        <div class="panel">
+          <div class="row">
+            <div class="r-main">
+              <h3>Senior Video Editor &mdash; Miyo Global</h3>
+              <p>Complete editing, motion graphics and post-production, plus light camera work for shoots and graphic design.</p>
+            </div>
+            <span class="r-side">Nov 2025 &ndash; Present</span>
+          </div>
+          <div class="row">
+            <div class="r-main">
+              <h3>Motion Graphics Designer &amp; Video Editor &mdash; Nafa Barter</h3>
+              <p>EdTech, trading, soap branding and gold-reserve video and design work.</p>
+            </div>
+            <span class="r-side">2023 &ndash; Oct 2025</span>
+          </div>
+        </div>
+        <h3 class="tools-title">Tools I work with</h3>
+        <div class="tools">
+          <span class="tool">Premiere Pro</span>
+          <span class="tool">After Effects</span>
+          <span class="tool">Final Cut Pro</span>
+          <span class="tool">DaVinci Resolve</span>
+          <span class="tool">Photoshop</span>
+          <span class="tool">Illustrator</span>
+          <span class="tool">Audition</span>
+          <span class="tool">AI video &amp; image tools</span>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="sec-head"><h2 class="pill-head">Contact</h2></div>
+        <p class="sub">For freelance edits, send me your footage and a short brief. My rate is &#8377;1,000&ndash;&#8377;5,000 per video, depending on length and complexity &mdash; and I&rsquo;m happy to do a paid test edit first.</p>
+        <div class="panel">
+          <div class="row">
+            <div class="r-main"><h3>Behance</h3><p>Full portfolio and hire-me page</p></div>
+            <a class="r-side" href="https://www.behance.net/ramakrishna114" target="_blank" rel="noopener">behance.net/ramakrishna114 &#8599;</a>
+          </div>
+          <div class="row">
+            <div class="r-main"><h3>YouTube</h3><p>Cine Racha &mdash; Bigg Boss Telugu &amp; Tollywood</p></div>
+            <a class="r-side" href="https://www.youtube.com/@cineeracha" target="_blank" rel="noopener">youtube.com/@cineeracha &#8599;</a>
+          </div>
+          <div class="row">
+            <div class="r-main"><h3>Instagram</h3><p>Cine Racha on Instagram</p></div>
+            <a class="r-side" href="https://www.instagram.com/cineeracha" target="_blank" rel="noopener">@cineeracha &#8599;</a>
+          </div>
+          <div class="row">
+            <div class="r-main"><h3>Facebook</h3><p>Cine Racha page</p></div>
+            <a class="r-side" href="https://facebook.com/people/Cine-Racha/61597061272806/" target="_blank" rel="noopener">Cine Racha &#8599;</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="wrap foot-in">
+        <span>&copy; 2026 Rama Krishna &middot; Hyderabad, India</span>
+        <span><a href="#top">Back to top</a></span>
+      </div>
+    </footer>
+
+    <script>
+      // Click-to-play: swap each YouTube thumbnail facade for the real
+      // embedded player only when the visitor taps it, so a big visible
+      // play button is always on screen and the video starts on tap.
+      document.querySelectorAll(".yt-facade").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var frame = document.createElement("iframe");
+          frame.src = "https://www.youtube-nocookie.com/embed/" + btn.getAttribute("data-ytid") + "?autoplay=1&rel=0";
+          frame.title = btn.getAttribute("data-title") || "YouTube video player";
+          frame.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+          frame.setAttribute("allowfullscreen", "");
+          var wrap = document.createElement("div");
+          wrap.className = "cover cover-yt cover-video";
+          wrap.appendChild(frame);
+          btn.replaceWith(wrap);
+          frame.focus();
+        });
+      });
+    </script>
+
+  </body>
+</html>
